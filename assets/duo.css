@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+.duo{background:#192832;color:#fcf9f0;display:grid;grid-template-columns:39% 59%;align-items:center;justify-content:space-between;padding:6.5vw 6vw;min-height:51vw;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.duo article,.duo .stage{min-width:0}
+.duo h2{font-size:4.36vw;line-height:1;letter-spacing:-.06em;margin:0;font-weight:650}
+.duo h2 em{font:italic 1.04em/1.08 Baskerville,Georgia;letter-spacing:-.045em;color:#f0c37a}
+.duo p{font-size:20px;max-width:380px;line-height:1.45;letter-spacing:-.015em;margin:23px 0 0}
+.duo button{background:none;border:0;color:inherit;padding:11px 30px;min-height:46px;font:550 17px system-ui;cursor:pointer;border-radius:40px}
+.duo button[aria-pressed=true]{background:#faf8f1;color:#173a30}
+.duo :focus-visible{outline:3px solid #ff8866;outline-offset:4px}
+#switch{display:flex;border:1px solid #97a2a5;padding:5px;width:fit-content;border-radius:45px;gap:5px;margin-top:30px}
+[hidden]{display:none!important}
+.duo figure{margin:16px auto;text-align:center}
+.duo img{display:block;width:100%;border-radius:1.4vw}
+.duo figure>a{display:block;margin:auto}
+#fold>a{max-width:29vw}
+.duo figcaption,#status{font:normal 15px/1.4 system-ui;color:#cdd5d6;letter-spacing:-.01em;text-transform:none;margin-top:16px}
+#status{min-height:44px;max-width:340px}
+.duo details{display:none}
+.enhanced .duo figure:not([inert]) > a{animation:appear .17s ease-out}
+@keyframes appear{from{opacity:.4}
+to{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.enhanced .duo figure:not([inert]) > a{animation:none}
+}
+
+@media(max-width:850px){.duo{display:block;padding:14vw 6vw 11vw}
+.duo h2{font-size:11.9vw}
+.duo .stage{max-width:620px;margin:auto}
+.duo p{font-size:18px;margin-top:18px}
+#switch{margin-top:24px}
+#fold>a{max-width:min(68vw,310px)}
+.duo img{border-radius:13px}
+.duo figure{margin-top:24px}
+.duo details{display:block;margin-top:9px}
+.duo summary{cursor:pointer;color:#ffce83;padding:12px 0;font-size:16px}
+.pan{overflow:auto}
+.pan img{width:925px}
+.pan:focus-visible{outline-offset:-4px}
+}
+
+/* Both images size the same grid track, including when the inactive view is inert. */
+.enhanced .stage{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.enhanced .stage figure{grid-area:1/1;width:100%}
+.enhanced .stage [inert]{visibility:hidden}
+.enhanced .stage figure:not([inert]){align-self:center}
+@media(max-width:850px){
+  .enhanced .stage{align-items:start}
+  .enhanced .stage figure:not([inert]){align-self:start}
+  .duo h2{font-size:min(11.9vw,70px)}
+  .duo button{padding-inline:22px}
+}
+/* Keep captions at the same text scale when iOS switches the active figure. */
+.duo{-webkit-text-size-adjust:100%;text-size-adjust:100%}

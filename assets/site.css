@@ -1,0 +1,124 @@
+:root{--ink:#16362b;--bg:#faf8f1;--accent:#ff7656;--gold:#e6ba67;--g:7.2vw}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.025em;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,figure{margin:0}
+img{display:block;width:100%;height:auto}
+h1,h2{letter-spacing:-.061em;font-weight:650;line-height:.98;text-wrap:balance}
+h2{font-size:5.2vw}
+h3{font-size:32px;letter-spacing:-.045em}
+p{font-size:22px;line-height:1.44;letter-spacing:-.02em;max-width:475px;margin-top:24px;text-wrap:pretty}
+figure{min-width:0}
+figcaption{margin-top:14px}
+.tools{display:grid}
+.saved{overflow:hidden}
+.skip{position:absolute;left:1rem;top:-100px;background:white;padding:14px;z-index:4}
+.skip:focus{top:1rem}
+header,footer,.brand,nav,.cta,.links{display:flex;align-items:center}
+header,footer{padding-inline:var(--g);height:84px;justify-content:space-between}
+header a{text-decoration:none}
+nav{gap:36px;font-size:16px;font-weight:550}
+nav a:hover,.links a:hover{text-decoration:underline}
+.brand{gap:11px;letter-spacing:-.06em;font-size:28px;font-weight:700}
+.brand img{width:39px;border-radius:23%}
+.links{gap:17px;font-size:16px;font-weight:500}
+.links details{display:none}
+footer{font-size:15px;height:92px;border-top:1px solid #8885}
+footer .brand{font-size:22px}
+footer .brand img{width:30px}
+footer nav{font-size:14px;gap:28px}
+.kicker{font-size:21px;font-weight:580;letter-spacing:-.03em;margin-bottom:1.5vw}
+.badge{width:175px}
+.cta{gap:22px;margin-top:32px;text-align:left}
+.cta small{font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.01em}
+.cta strong{font-size:18px}
+.cta a:focus-visible{outline-color:white}
+.hero{
+  display:grid;grid-template-columns:44% 56%;align-items:center;overflow:hidden;
+  background:#08251046 url(grass.webp) center 48%/cover;background-blend-mode:multiply;color:var(--bg);
+}
+.words{padding:4vw 0 4vw 5.6vw;text-shadow:0 1px 7px #06201380}
+.hero h1{font-size:6.35vw;letter-spacing:-.055em}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:33vw;font-size:max(18px,1.58vw);margin-top:1.8vw;text-wrap:balance}
+.hero .kicker{text-wrap:balance;font-size:max(15px,1.39vw);letter-spacing:-.019em}
+.hero .cta{margin-top:2.3vw}
+.also{font-size:16px;letter-spacing:-.01em;margin-top:18px}
+.visual{position:relative;min-height:56.65vw}
+.visual:before,.visual:after{content:"";position:absolute;box-sizing:border-box}
+.visual:before{width:32vw;height:32vw;left:-1vw;top:4vw;border:2.35vw solid var(--bg);border-radius:50%}
+.visual:after{width:26vw;height:26vw;right:1.7vw;bottom:4vw;border:2.1vw solid var(--gold)}
+.visual img{position:absolute;z-index:1;width:48.2vw;right:4.4vw;top:50%;transform:translateY(-50%) rotate(2deg);border-radius:1.45vw;box-shadow:0 14px 30px #061b1155,0 2px 6px #061b1130}
+@media(max-width:1000px){
+  header>nav{display:none}
+  .links details{display:block;position:relative;z-index:3}
+  .links summary{cursor:pointer;list-style:none;font-weight:600;padding-block:14px}
+  summary::-webkit-details-marker{display:none}
+  .links nav{max-height:calc(100dvh - 80px);overflow:auto;position:absolute;right:0;display:grid;gap:0;background:var(--bg);padding:10px;box-shadow:0 8px 28px #0003}
+  .links nav a{padding:13px 26px}
+  .cta{gap:14px}
+  .cta small{font-size:13px}
+  .cta strong{font-size:15px}
+  .badge{width:148px}
+  .also{font-size:14px}
+}
+@media(max-width:760px){
+  :root{--g:6vw}
+  header{height:66px}
+  .links{font-size:14px}
+  .brand{font-size:23px;gap:8px}
+  .brand img{width:32px}
+  .hero{display:flex;flex-direction:column;padding:37px 0 32px;background-image:url(turf-mobile.webp);background-position:20% center;background-color:#04270f63;text-align:center}
+  .words{display:contents}
+  .hero .kicker{font-size:clamp(14px,4vw,17px);letter-spacing:-.02em;margin:0 3vw 17px}
+  .hero h1{font-size:min(13.45vw,76px)}
+  .hero p{max-width:min(92vw,365px);font-size:18px;line-height:1.36;margin:17px auto 0}
+  .visual{order:1;width:min(100vw,540px);min-height:0;aspect-ratio:1/.92;margin-top:5vw}
+  .visual img{width:89%;right:5.5%;border-radius:3.2vw;box-shadow:0 10px 22px #081b1263}
+  .visual:before{width:62%;height:auto;aspect-ratio:1;border-width:min(5.5vw,30px);left:-2%;top:0}
+  .visual:after{width:49%;height:auto;aspect-ratio:1;border-width:min(4.6vw,25px);right:-2%;bottom:0}
+  .hero .cta{order:2;margin-top:20px;gap:16px}
+  .also{order:3;margin:13px 5vw 0;text-wrap:balance;line-height:1.4}
+  footer{height:auto;flex-wrap:wrap;padding-block:28px;gap:24px;font-size:12px}
+  footer nav{order:3;width:100%;justify-content:space-between;font-size:13px}
+}
+@media(max-width:650px){
+  p{font-size:18px;margin-top:16px}
+  .finish .kicker{font-size:16px;margin-bottom:15px}
+}
+@media(max-width:760px) and (max-height:790px){
+  header{height:56px}
+  .hero{padding-block:18px}
+  .hero .kicker{margin-bottom:10px}
+  .hero p{margin-top:10px;font-size:17px}
+  .visual{margin-top:12px;aspect-ratio:1/.80}
+  .hero .cta{margin-top:13px}
+}
+@media(max-width:760px) and (max-height:660px), (min-width:445px) and (max-width:760px) and (max-height:850px){
+  .hero .cta{order:0}
+}
+@media(max-width:340px){
+  .links{gap:10px}
+  .badge{width:138px}
+}
+@media(max-width:760px) and (max-height:700px){
+  .hero{padding-top:12px}
+  .visual{margin-top:8px;aspect-ratio:1/.78}
+}
+@media(max-width:760px) and (min-aspect-ratio:3/5) and (max-height:790px){
+  .hero .cta{order:0}
+}
+@media(min-width:411px) and (max-width:760px) and (min-height:791px) and (max-height:865px){
+  .visual{aspect-ratio:1/.82;margin-top:12px}
+}
+/* On the compact Duo outer screen, keep the full grid and download in view.
+   Let the supporting paragraph follow the product instead of shrinking it. */
+@media(min-width:390px) and (max-width:540px) and (max-height:635px){
+  header{height:48px}
+  .hero{padding-top:7px}
+  .hero .kicker{margin-bottom:6px;font-size:15px}
+  .hero h1{font-size:46px}
+  .hero .cta{margin-top:8px}
+  .visual{margin-top:8px;aspect-ratio:1/.74;max-width:430px}
+  .visual img{width:86%;right:7%}
+  .hero p{order:2;margin-top:18px}
+}

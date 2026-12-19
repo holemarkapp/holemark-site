@@ -1,0 +1,26 @@
+/* Keep the full header footprint in flow, even in the compact state. */
+html{scroll-padding-top:calc(var(--bar-height, 88px) + 9px)}
+body>header{
+  position:sticky;top:0;z-index:10;
+  background:var(--bg,var(--ivory));
+  --trim:0px;
+}
+body>header.compact{
+  transform:translateY(calc(-1 * var(--trim)));
+  box-shadow:0 1px 0 #16362b24;
+}
+body>header.compact>*{transform:translateY(calc(var(--trim) / 2))}
+body>header.compact .brand img{transform:scale(.88)}
+body>header a{min-height:44px}
+body>header .links nav{max-height:calc(100dvh - var(--bar-height, 110px) - 12px)}
+body>.skip,body>.skip-link{position:fixed;z-index:11}
+@media(max-width:760px){
+  html:has(.document){scroll-padding-top:calc(var(--bar-height,116px) + 9px)}
+}
+/* Leave the native disclosure reachable on long pages without JavaScript. */
+@media(max-width:1000px){
+  html:not(.measured) .links nav{max-height:min(38dvh,320px)}
+  html:not(.measured):has(.links details[open]){
+    scroll-padding-top:calc(98px + min(38dvh,320px));
+  }
+}

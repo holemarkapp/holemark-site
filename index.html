@@ -3,71 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
-  <meta name="description" content="Keep score for your group on iPhone and iPhone Duo. Play two fully featured rounds free with Holemark.">
-  <title>Holemark — Golf scorekeeping for iPhone</title>
-  <link rel="icon" href="./assets/holemark-icon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/styles.css">
+  <title>Golf Scorecard App for iPhone &amp; iPhone Duo | Holemark</title>
+  <meta name="description" content="Keep score offline for up to four golfers on iPhone or iPhone Duo. Play 9 or 18 holes, save rounds, and share a scorecard. Two rounds free. No subscription.">
+  <link rel="canonical" href="https://holemark.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://holemark.app/">
+  <meta property="og:title" content="Golf Scorecard App for iPhone &amp; iPhone Duo | Holemark">
+  <meta property="og:description" content="Keep score offline for up to four golfers on iPhone or iPhone Duo. Play 9 or 18 holes, save rounds, and share a scorecard. Two rounds free. No subscription.">
+  <meta property="og:site_name" content="Holemark">
+  <meta property="og:image" content="https://holemark.app/assets/holemark-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Holemark’s full 18-hole scorecard on unfolded iPhone Duo against sunlit grass.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Golf Scorecard App for iPhone &amp; iPhone Duo | Holemark">
+  <meta name="twitter:description" content="Keep score offline for up to four golfers on iPhone or iPhone Duo. Play 9 or 18 holes, save rounds, and share a scorecard. Two rounds free. No subscription.">
+  <meta name="twitter:image" content="https://holemark.app/assets/holemark-social.jpg">
+  <meta name="twitter:image:alt" content="Holemark’s full 18-hole scorecard on unfolded iPhone Duo.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://holemark.app/#website",
+      "url": "https://holemark.app/",
+      "name": "Holemark"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://holemark.app/#app",
+      "name": "Holemark",
+      "alternateName": "Holemark: Golf Scorecard",
+      "url": "https://holemark.app/",
+      "downloadUrl": "https://apps.apple.com/us/app/holemark-golf-scorecard/id6839469723",
+      "sameAs": "https://apps.apple.com/us/app/holemark-golf-scorecard/id6839469723",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "iOS 27.1 or later",
+      "availableOnDevice": [
+        "iPhone",
+        "iPhone Duo"
+      ],
+      "image": "https://holemark.app/assets/icons/Primary.png",
+      "screenshot": [
+        "https://holemark.app/assets/open.png",
+        "https://holemark.app/assets/fold.png"
+      ],
+      "description": "Holemark is a golf scorecard for one to four golfers. Keep score offline for 9 or 18 holes, save rounds, and share results. Two rounds are free. Unlimited rounds require a one-time purchase.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Free download with two rounds",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://apps.apple.com/us/app/holemark-golf-scorecard/id6839469723"
+      }
+    }
+  ]
+}
+  </script>
+  <meta name="theme-color" content="#faf8f1">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icons/Primary.png">
+  <link rel="apple-touch-icon" href="assets/icons/Primary.png">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/turf-mobile.webp" media="(max-width:760px)">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/grass.webp" media="(min-width:761px)">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/duo.css">
+  <link rel="stylesheet" href="assets/chapters.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/picks.js"></script>
+  <link rel="stylesheet" href="assets/header.css">
+  <script defer src="assets/header.js"></script>
 </head>
-<body class="home">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-layout">
-      <a class="brand" href="./" aria-label="Holemark home">
-        <img src="./assets/holemark-icon.png" width="36" height="36" alt="">
-        <span>Holemark</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="./" aria-current="page">Home</a></li>
-          <li><a href="./support/">Support</a></li>
-          <li><a href="./privacy/">Privacy Policy</a></li>
-        </ul>
+<body>
+<a class="skip" href="#scorecard">Skip to scorecard</a>
+<header>
+  <a class="brand" href="#scorecard"><img width="256" height="256" src="assets/icons/Primary.png" alt="">Holemark</a>
+  <nav aria-label="Main">
+    <a href="#duo">Scorecard</a>
+    <a href="#themes">Themes</a>
+    <a href="#exports">Sharing</a>
+    <a href="#icons">Icons</a>
+    <a href="#unlimited">Unlimited</a>
+  </nav>
+  <div class="links">
+    <a href="support/">Support</a>
+    <details>
+      <summary>Menu <span aria-hidden="true">≡</span></summary>
+      <nav aria-label="Mobile">
+        <a href="#duo">Scorecard</a>
+        <a href="#themes">Themes</a>
+        <a href="#exports">Sharing</a>
+        <a href="#icons">Icons</a>
+        <a href="#faq">FAQ</a>
+        <a href="#unlimited">Unlimited</a>
       </nav>
+    </details>
+  </div>
+</header>
+<main id="scorecard" tabindex="-1">
+  <section class="hero">
+    <div class="words">
+      <div class="kicker">Golf scorecard. Designed for iPhone&nbsp;Duo.</div>
+      <h1>Keep score.<br>Keep playing<span>.</span></h1>
+      <p>Keep score for up to four golfers. Unfold iPhone&nbsp;Duo to see the entire 18&#8209;hole scorecard at a glance.</p>
+      <div class="cta">
+        <a href="https://apps.apple.com/us/app/holemark-golf-scorecard/id6839469723" aria-label="Download on the App Store — Holemark"><img class="badge" width="120" height="40" src="assets/badge.svg" alt="Download on the App Store"></a>
+        <small><strong>Two rounds free</strong><br>No subscription</small>
+      </div>
+      <div class="also">Also works on standard iPhones. Requires iOS&nbsp;27.1 or later.</div>
     </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
-    <section class="hero">
-      <div class="shell hero-layout">
-        <div>
-          <p class="eyebrow">Golf scorekeeping for iPhone</p>
-          <h1>Golf is complicated enough. Keeping score shouldn’t be.</h1>
-          <p class="hero-copy">Enter scores quickly, keep track of everyone in your group, and see how each golfer stands relative to par.</p>
-        </div>
-        <div class="scorecard" aria-hidden="true">
-          <div class="scorecard-heading"><span>Front Nine</span><span>Scorecard</span></div>
-          <div class="scorecard-grid">
-            <span>Hole</span><span>01</span><span class="active-hole">02</span><span>03</span><span>04</span>
-            <span>Par</span><span>4</span><span class="active-hole">3</span><span>5</span><span>4</span>
-            <span>Strokes</span><span>4</span><span class="active-hole"><b>2</b></span><span>5</span><span>—</span>
-          </div>
-          <div class="scorecard-total"><span>Through 3</span><span>−1 to par</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell home-details" aria-label="Using Holemark">
-      <div>
-        <h2>Your round at a glance</h2>
-        <p>View the Front Nine, Back Nine, or Full 18. Revisit saved rounds and use your camera to help enter hole pars from a paper scorecard.</p>
-      </div>
-      <div>
-        <h2>Made for iPhone and Duo</h2>
-        <p>Keep score on iPhone. On iPhone Duo, Holemark adapts to both folded and unfolded layouts.</p>
-      </div>
-      <div>
-        <h2>Two free rounds</h2>
-        <p>Play two fully featured rounds free. Holemark Unlimited unlocks unlimited rounds with a one-time in-app purchase.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-layout">
-      <small>© 2026 Cory OBrien. All rights reserved.</small>
-      <a href="mailto:holemarkapp@gmail.com">holemarkapp@gmail.com</a>
+    <div class="visual">
+      <picture><source media="(max-width:450px)" srcset="assets/open.webp"><img src="assets/open.webp" srcset="assets/open.webp 960w, assets/open-wide.webp 1630w" sizes="(max-width:760px) 89vw, 49vw" width="2853" height="2007" fetchpriority="high" alt="Unfolded iPhone Duo showing the Full 18 scorecard at Coral Turn with four golfers through hole 14."></picture>
     </div>
-  </footer>
+  </section>
+
+<section class="duo" id="duo" tabindex="-1">
+<article>
+<h2>This hole.<br>This whole round.<br><em>At a glance.</em></h2><p>The full scorecard is always within reach on iPhone. On iPhone Duo, unfold to see all 18 holes at once.</p>
+<div hidden id="switch" role="group" aria-label="Duo view">
+<button aria-controls="fold" aria-pressed="true">Folded</button>
+<button aria-controls="open" aria-pressed="false">Open</button></div><p hidden id="status" aria-live="polite">Enter everyone’s score before you head to the next tee.</p>
+</article>
+
+<div class="stage">
+<figure id="fold"><a href="assets/fold.png"><img loading="lazy" fetchpriority="low" width="1398" height="2034" src="assets/fold.webp" alt="Folded Duo, hole 15. Each of the four golfers has a suggested score of five awaiting confirmation. View original."></a><figcaption>Folded · Hole 15, par 5</figcaption></figure>
+
+<figure id="open"><a href="assets/open.png"><picture><source media="(max-width:450px)" srcset="assets/open.webp"><img loading="lazy" width="2853" height="2007" src="assets/open.webp" srcset="assets/open.webp 960w, assets/open-wide.webp 1630w" sizes="(max-width:850px) 88vw, 52vw" alt="Open Full 18 at Coral Turn. The highlighted column for hole 15 is blank. View original."></picture></a><figcaption>Open · All 18 holes at a glance</figcaption>
+<details><summary>Enlarge the scorecard</summary>
+<div class="pan" tabindex="0" role="region" aria-label="Enlarged grid. Scroll horizontally to inspect scores."><img loading="lazy" width="2853" height="2007" src="assets/open.png" alt="Full 18 enlarged. Totals through 14 are 52, 53, 56, and 53 strokes."></div></details></figure></div>
+</section>
+
+<section class="tools" id="tools" tabindex="-1">
+<div class="scan">
+<h2>Snap the card.</h2><p>Photograph a paper scorecard. Check the suggested pars, correct any that need it, and save the course for next time.</p>
+<div class="still"><img width="2640" height="2040" loading="lazy" class="paper" src="assets/paper.webp" alt="Coral Turn Golf Club paper scorecard, par 36 on each nine."><img width="1398" height="2034" loading="lazy" fetchpriority="low" class="scanpreview" src="assets/scan.webp" alt="Folded Duo showing all 18 suggested pars for review, totaling 72"></div></div>
+<div class="return">
+<div class="walk"><img width="1402" height="1122" loading="lazy" src="assets/walk.webp" alt="Four golfers walking together down a sunlit fairway."></div>
+<div class="back">
+<h2>Out of range.<br>Still in play.</h2><p>Keep score offline, even on the far side of the course. Your rounds stay on your iPhone.</p>
+<h3>Pick up where you left off.</h3>
+<div class="saved"><img width="1398" height="2034" loading="lazy" src="assets/saved.webp" alt="A paused round at Coral Turn, ready to resume on hole 10"></div></div></div>
+</section>
+<section class="looks" id="themes" tabindex="-1">
+<div class="lead">
+<h2>Seven looks.<br>Same back nine.</h2><p>Preview the seven scorecard themes coming in Holemark 1.1. Try the same scores in a different light.</p></div>
+
+<div class="land"><img width="1320" height="660" loading="lazy" id="panorama" src="assets/classic.webp" alt="Classic theme artwork">
+<div class="actual"><a id="zoomcard" href="assets/back-nine/classic.png"><img width="2853" height="2007" loading="lazy" src="assets/back-nine/classic.png" alt="Classic Back 9 on unfolded iPhone Duo, Coral Turn through hole 14"></a></div></div>
+
+<div class="options" role="group" aria-label="Scorecard theme">
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/modern-small.webp" alt=""><span>Modern</span></button>
+<button data-type="theme" disabled aria-pressed="true"><img width="1320" height="660" loading="lazy" src="assets/classic-small.webp" alt=""><span>Classic</span></button>
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/performance-small.webp" alt=""><span>Performance</span></button>
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/miami-vice-small.webp" alt=""><span>Miami Vice</span></button>
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/coastal-small.webp" alt=""><span>Coastal</span></button>
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/terracotta-small.webp" alt=""><span>Terracotta</span></button>
+<button data-type="theme" disabled aria-pressed="false"><img width="1320" height="660" loading="lazy" src="assets/monochrome-small.webp" alt=""><span>Monochrome</span></button></div><p id="themeNote" class="note" aria-live="polite">Classic scorecard · Select the card to enlarge</p>
+</section>
+
+<section class="share" id="exports" tabindex="-1">
+<div class="lead">
+<h2>The one for<br>the group chat.</h2><p>Share a scorecard or a text summary. In Holemark 1.1, you’ll be able to pair these three designs with any of seven themes.</p></div>
+
+<p id="export-round" hidden>Coral Turn Golf Club, September 26, 2026. Finished 18 holes, par 72. Cameron Blake 82, Isabel Morrison 76, Elliot Nakamura 86, and Sofia Bennett 79. Isabel Morrison won with 76.</p>
+<div class="press" role="group" aria-label="Scorecard design">
+<button data-type="print" data-theme="Classic" aria-label="Print · Classic" aria-describedby="export-round" disabled aria-pressed="false"><img width="1656" height="2959" loading="lazy" src="assets/Print.webp" alt=""><span>Print</span></button>
+<button data-type="print" data-theme="Modern" aria-label="Postcard · Modern" aria-describedby="export-round" disabled aria-pressed="true"><img width="1656" height="3108" loading="lazy" src="assets/Postcard.webp" alt=""><span>Postcard</span></button>
+<button data-type="print" data-theme="Terracotta" aria-label="Marquee · Terracotta" aria-describedby="export-round" disabled aria-pressed="false"><img width="1656" height="2834" loading="lazy" src="assets/Marquee.webp" alt=""><span>Marquee</span></button></div><a id="zoomprint" aria-describedby="export-round" aria-live="polite" href="assets/Postcard.png">Enlarge Postcard · Modern ↗</a>
+</section>
+
+<section class="collection" id="icons" tabindex="-1">
+<div class="title">
+<h2>The Holemark<br>Collection.</h2><p>Holemark 1.1 will let you choose from fifteen app icons. Match your theme or pick a different look.</p></div>
+
+<figure class="largeicon"><img width="256" height="256" loading="lazy" src="assets/icons/ShortGrass.png" alt=""><figcaption id="iconName" aria-live="polite">Short Grass · Designer Edition</figcaption></figure>
+
+<div class="shelf">
+<h3>Designer Editions</h3>
+<div class="designers" role="group" aria-label="Designer Editions">
+<button data-type="icon" disabled aria-pressed="true"><img width="256" height="256" loading="lazy" src="assets/icons/ShortGrass.png" alt=""><span>Short Grass</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/AfterHours.png" alt=""><span>After Hours</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Courtyard.png" alt=""><span>Courtyard</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Duplex.png" alt=""><span>Duplex</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Mill.png" alt=""><span>Mill</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Proof.png" alt=""><span>Proof</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Echo.png" alt=""><span>Echo</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Switch.png" alt=""><span>Switch</span></button></div>
+<h3>Core Collection</h3>
+<div class="core" role="group" aria-label="Core Collection">
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Primary.png" alt=""><span>Classic</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Modern.png" alt=""><span>Modern</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Performance.png" alt=""><span>Performance</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/MiamiVice.png" alt=""><span>Miami Vice</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Coastal.png" alt=""><span>Coastal</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Terracotta.png" alt=""><span>Terracotta</span></button>
+<button data-type="icon" disabled aria-pressed="false"><img width="256" height="256" loading="lazy" src="assets/icons/Monochrome.png" alt=""><span>Monochrome</span></button></div></div>
+</section>
+<section class="faq" id="faq" tabindex="-1">
+<div class="intro"><h2>Before you<br>tee off.</h2>
+<nav aria-label="Golf scorecard guides">
+<a href="iphone-duo/">Scoring on iPhone Duo</a>
+<a href="foursome/">One iPhone for the foursome</a>
+<a href="scan-scorecard/">Scanning a paper scorecard</a>
+</nav></div>
+<div>
+<details><summary>Do I need an iPhone Duo?</summary><p>No. Holemark works on iPhones running iOS 27.1 or later. The full scorecard is available on standard iPhones too.</p></details>
+<details><summary>Can I score 9 or 18 holes?</summary><p>Holemark is a golf scorecard app for one to four golfers on a single iPhone. Play the front nine, the back nine, or all 18 holes. Record strokes for each golfer and see totals against par when pars are known.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Holemark saves rounds on your iPhone without an account. There are no ads or tracking. <a href="privacy/">How Holemark handles your data</a></p></details>
+<details><summary>Can I keep score offline?</summary><p>Yes. Score entry and saved rounds work offline. Purchases and restores need an App Store connection.</p></details>
+<details><summary>What does the scanner read?</summary><p>It suggests hole pars from a photo of a paper scorecard. Review the pars or enter them by hand. You enter each golfer’s strokes yourself.</p></details>
+<details><summary>How do I share a round?</summary><p>Use the iPhone share sheet to send a scorecard image or a text summary of confirmed scores.</p></details>
+<details><summary>What happens after two free rounds?</summary><p>A round counts when you confirm and save its first score. You can finish rounds you’ve started and view saved scorecards. To start more rounds, buy Holemark Unlimited once ($4.99 in the U.S. App Store). Prices vary by region. There’s no subscription.</p></details></div>
+</section>
+
+<section class="finish" id="unlimited" tabindex="-1">
+<img class="green" width="1536" height="1024" src="assets/aerial.webp" alt="" loading="lazy" fetchpriority="low">
+<div class="kicker">Holemark Unlimited</div>
+<h2>Pay once.<br>Play on<span>.</span></h2><p>Your first two rounds include every feature. One in-app purchase unlocks unlimited rounds. No subscription.</p>
+<div class="cta"><a href="https://apps.apple.com/us/app/holemark-golf-scorecard/id6839469723" aria-label="Download on the App Store — Holemark"><img class="badge" width="120" height="40" src="assets/badge.svg" alt="Download on the App Store"></a><small>Two rounds free<br>iPhone · iOS 27.1+</small></div>
+<div class="bye">See you next round.</div>
+</section>
+</main>
+<footer>
+<div class="brand"><img width="256" height="256" loading="lazy" src="assets/icons/Primary.png" alt="">Holemark</div><nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="press/">Press</a><a href="mailto:holemarkapp@gmail.com">Contact</a></nav><span>© 2026 Cory OBrien</span></footer>
 </body>
 </html>

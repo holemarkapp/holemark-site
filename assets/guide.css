@@ -1,0 +1,53 @@
+a{color:inherit;text-underline-offset:.22em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header,footer,nav,aside{flex-wrap:wrap;height:auto;gap:0 1.45rem}
+header,footer{min-height:84px;padding-block:.6rem}
+header nav{display:flex}
+header a,nav a,aside a,.copy a{display:inline-flex;align-items:center;min-height:44px}
+.copy p a{display:inline}
+.cover,.copy section{display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);gap:6vw}
+article,aside{overflow-wrap:break-word}
+.cover{background:#192832;color:var(--bg);padding:clamp(3rem,6vw,7rem) var(--g);align-items:center}
+.label{font-weight:600;color:var(--gold);font-size:1.1rem;margin-bottom:1.2rem}
+h1{font-size:clamp(3rem,6.1vw,7.5rem)}
+h1 span{color:var(--accent)}
+p{max-width:58ch;font-size:clamp(1.08rem,1.55vw,1.45rem);line-height:1.5}
+figure{text-align:center}
+figure a{display:block;width:fit-content;margin:auto}
+figure img{border-radius:4%;box-shadow:0 .6rem 2rem #06191533;max-height:32rem;width:auto;max-width:100%}
+/* Reserve the final image boxes before the WebPs arrive. */
+.story1 figure a{width:min(100%,1630px)}
+.story3 figure a{width:min(100%,1040px)}
+.story2 figure a{width:min(100%,min(34vw,32rem) * 960 / 1397)}
+.cover:not(.story4) figure img{width:100%;height:auto;max-height:none}
+.story3 img{border-radius:1%}
+.story4 img{border-radius:23%;width:min(38vw,13rem)}
+figcaption{font-size:.97rem;line-height:1.4}
+.cover figcaption{color:#d3dee3}
+.copy{padding:1vw var(--g)}
+.copy section{padding-block:clamp(2.25rem,4.5vw,5rem)}
+.copy section+section{border-top:1px solid #16362b44}
+h2{font-size:clamp(2.05rem,3.6vw,4.5rem);line-height:1.04}
+.copy section p:first-child{margin:0}
+.copy a{font-size:1.07rem;font-weight:600}
+.copy div>a{margin-top:1rem}
+.sample{margin:2rem auto}
+.sample img{max-height:none;width:min(100%,19rem);margin:auto}
+aside{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:3vw var(--g);background:#e6e9de}
+aside img{width:9.3rem}
+footer nav{width:auto}
+@media(max-width:820px){
+  .cover,.copy section{display:block}
+  .cover{padding-block:2.5rem}
+  .cover figure{margin-top:2rem}
+  .story2 figure a{width:min(100%,22rem * 960 / 1397)}
+  h1{font-size:clamp(2.6rem,11vw,4.5rem)}
+  h2{margin-bottom:1.2rem}
+  p{margin-top:1rem}
+  header nav,footer nav{gap:0 1rem}
+  header{min-height:66px;column-gap:.8rem}
+  header nav{font-size:.92rem}
+  aside,footer{padding-block:1.6rem}
+  aside nav{display:grid;justify-items:start}
+  .copy a{overflow-wrap:anywhere;max-width:100%}
+}
